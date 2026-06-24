@@ -1,0 +1,33 @@
+# Python
+__pycache__/
+*.py[cod]
+*.pyc
+venv/
+env/
+.env
+
+# Django
+*.sqlite3
+staticfiles/
+db.sqlite3
+
+# ML models (large binary files — store in cloud/DVC)
+*.pkl
+
+# Node
+node_modules/
+frontend/build/
+frontend/.env
+
+# Credentials — NEVER commit these
+users.txt
+*.key
+*.pem
+
+# OS
+.DS_Store
+Thumbs.db
+
+# IDE
+.vscode/
+.idea/

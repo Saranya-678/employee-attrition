@@ -1,0 +1,262 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Employee Attrition Prediction System</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 1200px;
+            width: 100%;
+        }
+
+        .header {
+            text-align: center;
+            color: white;
+            margin-bottom: 50px;
+        }
+
+        .header h1 {
+            font-size: 48px;
+            margin-bottom: 10px;
+            font-weight: 700;
+        }
+
+        .header p {
+            font-size: 18px;
+            opacity: 0.9;
+        }
+
+        .cards-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+            margin-bottom: 40px;
+        }
+
+        .card {
+            background: white;
+            border-radius: 15px;
+            padding: 40px;
+            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.2);
+            transition: all 0.3s ease;
+            text-align: center;
+        }
+
+        .card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+        }
+
+        .card-icon {
+            font-size: 48px;
+            margin-bottom: 20px;
+        }
+
+        .card h2 {
+            color: #333;
+            margin-bottom: 15px;
+            font-size: 24px;
+        }
+
+        .card p {
+            color: #666;
+            margin-bottom: 20px;
+            line-height: 1.6;
+        }
+
+        .card a {
+            display: inline-block;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 12px 30px;
+            border-radius: 8px;
+            text-decoration: none;
+            font-weight: 600;
+            transition: all 0.3s ease;
+        }
+
+        .card a:hover {
+            transform: scale(1.05);
+            box-shadow: 0 5px 15px rgba(102, 126, 234, 0.4);
+        }
+
+        .features {
+            background: white;
+            border-radius: 15px;
+            padding: 40px;
+            margin-bottom: 40px;
+            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.2);
+        }
+
+        .features h2 {
+            color: #333;
+            margin-bottom: 30px;
+            text-align: center;
+            font-size: 32px;
+        }
+
+        .features-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 20px;
+        }
+
+        .feature-item {
+            padding: 20px;
+            background: #f8f9fa;
+            border-radius: 10px;
+            border-left: 4px solid #667eea;
+        }
+
+        .feature-item h3 {
+            color: #667eea;
+            margin-bottom: 10px;
+        }
+
+        .feature-item p {
+            color: #666;
+            font-size: 14px;
+        }
+
+        .footer {
+            text-align: center;
+            color: white;
+            padding: 20px;
+            opacity: 0.9;
+        }
+
+        .api-section {
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 15px;
+            padding: 30px;
+            margin-top: 40px;
+            backdrop-filter: blur(10px);
+        }
+
+        .api-section h3 {
+            color: white;
+            margin-bottom: 20px;
+            text-align: center;
+        }
+
+        .api-endpoints {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 15px;
+        }
+
+        .endpoint {
+            background: rgba(255, 255, 255, 0.2);
+            padding: 15px;
+            border-radius: 8px;
+            color: white;
+            text-align: center;
+            font-family: monospace;
+            font-size: 14px;
+            border: 1px solid rgba(255, 255, 255, 0.3);
+        }
+
+        @media (max-width: 768px) {
+            .header h1 {
+                font-size: 32px;
+            }
+
+            .cards-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>🏢 Employee Attrition Prediction System</h1>
+            <p>Advanced HR Analytics & Employee Management Platform</p>
+        </div>
+
+        <div class="cards-grid">
+            <div class="card">
+                <div class="card-icon">📊</div>
+                <h2>Admin Dashboard</h2>
+                <p>Manage employees, track attrition risk, and view comprehensive analytics in real-time.</p>
+                <a href="/admin/">Access Admin Panel</a>
+            </div>
+
+            <div class="card">
+                <div class="card-icon">👥</div>
+                <h2>Employee API</h2>
+                <p>RESTful API for employee management, including attrition predictions and risk assessment.</p>
+                <a href="/api/employees/">View API</a>
+            </div>
+
+            <div class="card">
+                <div class="card-icon">💬</div>
+                <h2>Feedback System</h2>
+                <p>Collect and manage employee feedback to identify satisfaction trends and concerns.</p>
+                <a href="/api/feedback/">View Feedback</a>
+            </div>
+        </div>
+
+        <div class="features">
+            <h2>✨ Key Features</h2>
+            <div class="features-grid">
+                <div class="feature-item">
+                    <h3>📈 Risk Prediction</h3>
+                    <p>ML-powered attrition risk scoring for each employee</p>
+                </div>
+                <div class="feature-item">
+                    <h3>📋 Employee Management</h3>
+                    <p>Complete employee database with detailed profiles</p>
+                </div>
+                <div class="feature-item">
+                    <h3>📊 Analytics Dashboard</h3>
+                    <p>Real-time insights and department-wise analytics</p>
+                </div>
+                <div class="feature-item">
+                    <h3>📝 Weekly Reviews</h3>
+                    <p>Track performance and satisfaction metrics</p>
+                </div>
+                <div class="feature-item">
+                    <h3>💬 Feedback Collection</h3>
+                    <p>Gather employee feedback and sentiment analysis</p>
+                </div>
+                <div class="feature-item">
+                    <h3>📧 Email Alerts</h3>
+                    <p>Automated notifications for high-risk employees</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="api-section">
+            <h3>🔌 API Endpoints</h3>
+            <div class="api-endpoints">
+                <div class="endpoint">/api/employees/</div>
+                <div class="endpoint">/api/users/</div>
+                <div class="endpoint">/api/feedback/</div>
+                <div class="endpoint">/admin/</div>
+            </div>
+        </div>
+
+        <div class="footer">
+            <p>&copy; 2026 Employee Attrition Prediction System. All rights reserved.</p>
+        </div>
+    </div>
+</body>
+</html>

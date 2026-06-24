@@ -1,0 +1,436 @@
+{% extends "admin/base_site.html" %}
+{% load static %}
+
+{% block content %}
+<style>
+    #content {
+        margin: 0;
+        padding: 0;
+    }
+
+    .dashboard-wrapper {
+        background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+        min-height: 100vh;
+        padding: 40px 20px;
+    }
+
+    .dashboard-container {
+        max-width: 1200px;
+        margin: 0 auto;
+    }
+
+    .dashboard-header {
+        text-align: center;
+        margin-bottom: 50px;
+    }
+
+    .dashboard-header h1 {
+        font-size: 42px;
+        color: #333;
+        margin-bottom: 10px;
+        font-weight: 700;
+    }
+
+    .dashboard-header p {
+        color: #666;
+        font-size: 18px;
+    }
+
+    .stats-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+        gap: 30px;
+        margin-bottom: 50px;
+    }
+
+    .stat-card {
+        background: white;
+        border-radius: 20px;
+        padding: 35px;
+        box-shadow: 0 10px 40px rgba(0, 0, 0, 0.1);
+        transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+        border-left: 6px solid;
+        text-align: center;
+    }
+
+    .stat-card:hover {
+        transform: translateY(-10px);
+        box-shadow: 0 20px 60px rgba(102, 126, 234, 0.4);
+    }
+
+    .stat-card.total {
+        border-left-color: #667eea;
+    }
+
+    .stat-card.high-risk {
+        border-left-color: #f44336;
+    }
+
+    .stat-card.medium-risk {
+        border-left-color: #ff9800;
+    }
+
+    .stat-card.low-risk {
+        border-left-color: #4caf50;
+    }
+
+    .stat-icon {
+        width: 70px;
+        height: 70px;
+        border-radius: 15px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        margin: 0 auto 20px;
+        font-size: 36px;
+    }
+
+    .stat-card.total .stat-icon {
+        background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    }
+
+    .stat-card.high-risk .stat-icon {
+        background: linear-gradient(135deg, #f44336 0%, #e91e63 100%);
+    }
+
+    .stat-card.medium-risk .stat-icon {
+        background: linear-gradient(135deg, #ff9800 0%, #ff5722 100%);
+    }
+
+    .stat-card.low-risk .stat-icon {
+        background: linear-gradient(135deg, #4caf50 0%, #8bc34a 100%);
+    }
+
+    .stat-label {
+        font-size: 14px;
+        color: #999;
+        margin-bottom: 12px;
+        text-transform: uppercase;
+        letter-spacing: 1px;
+        font-weight: 600;
+    }
+
+    .stat-value {
+        font-size: 48px;
+        font-weight: 800;
+        color: #333;
+        margin-bottom: 8px;
+    }
+
+    .stat-description {
+        font-size: 14px;
+        color: #bbb;
+    }
+
+    .modules-section {
+        background: white;
+        border-radius: 20px;
+        padding: 40px;
+        box-shadow: 0 10px 40px rgba(0, 0, 0, 0.1);
+        margin-bottom: 40px;
+    }
+
+    .modules-section h2 {
+        font-size: 28px;
+        color: #333;
+        margin-bottom: 30px;
+        text-align: center;
+        font-weight: 700;
+    }
+
+    .modules-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+        gap: 25px;
+    }
+
+    .module-card {
+        background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        border-radius: 15px;
+        overflow: hidden;
+        box-shadow: 0 8px 25px rgba(102, 126, 234, 0.3);
+        transition: all 0.3s ease;
+    }
+
+    .module-card:hover {
+        transform: translateY(-5px);
+        box-shadow: 0 15px 40px rgba(102, 126, 234, 0.5);
+    }
+
+    .module-header {
+        color: white;
+        padding: 20px;
+        font-size: 18px;
+        font-weight: 700;
+        border-bottom: 2px solid rgba(255, 255, 255, 0.2);
+    }
+
+    .module-content {
+        padding: 20px;
+        background: white;
+    }
+
+    .module-link {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        padding: 15px;
+        margin-bottom: 10px;
+        background: #f8f9fa;
+        border-radius: 10px;
+        text-decoration: none;
+        color: #333;
+        transition: all 0.3s ease;
+        border-left: 4px solid transparent;
+    }
+
+    .module-link:last-child {
+        margin-bottom: 0;
+    }
+
+    .module-link:hover {
+        background: #e8f0fe;
+        border-left-color: #667eea;
+        transform: translateX(5px);
+    }
+
+    .module-link-text {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        font-weight: 500;
+    }
+
+    .module-link-icon {
+        font-size: 20px;
+    }
+
+    .module-link-arrow {
+        color: #667eea;
+        font-size: 18px;
+        font-weight: 700;
+    }
+
+    .quick-actions {
+        background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        border-radius: 20px;
+        padding: 40px;
+        color: white;
+        text-align: center;
+        box-shadow: 0 10px 40px rgba(102, 126, 234, 0.3);
+    }
+
+    .quick-actions h2 {
+        margin-bottom: 25px;
+        font-size: 28px;
+        font-weight: 700;
+    }
+
+    .action-buttons {
+        display: flex;
+        gap: 15px;
+        justify-content: center;
+        flex-wrap: wrap;
+    }
+
+    .action-btn {
+        background: white;
+        color: #667eea;
+        padding: 14px 28px;
+        border-radius: 10px;
+        text-decoration: none;
+        font-weight: 700;
+        transition: all 0.3s ease;
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+    }
+
+    .action-btn:hover {
+        transform: translateY(-3px);
+        box-shadow: 0 8px 25px rgba(0, 0, 0, 0.3);
+    }
+
+    @media (max-width: 768px) {
+        .stats-grid {
+            grid-template-columns: 1fr;
+        }
+        
+        .modules-grid {
+            grid-template-columns: 1fr;
+        }
+
+        .dashboard-header h1 {
+            font-size: 32px;
+        }
+
+        .stat-value {
+            font-size: 36px;
+        }
+    }
+</style>
+
+<div class="dashboard-wrapper">
+    <div class="dashboard-container">
+        <div class="dashboard-header">
+            <h1>📊 HR Analytics Dashboard</h1>
+            <p>Employee Attrition Monitoring & Management System</p>
+        </div>
+
+        <div class="stats-grid">
+            <div class="stat-card total">
+                <div class="stat-icon">👥</div>
+                <div class="stat-label">Total Employees</div>
+                <div class="stat-value">{{ total_employees|default:"0" }}</div>
+                <div class="stat-description">Active workforce</div>
+            </div>
+
+            <div class="stat-card high-risk">
+                <div class="stat-icon">⚠️</div>
+                <div class="stat-label">High Risk</div>
+                <div class="stat-value">{{ high_risk_count|default:"0" }}</div>
+                <div class="stat-description">Immediate attention</div>
+            </div>
+
+            <div class="stat-card medium-risk">
+                <div class="stat-icon">⚡</div>
+                <div class="stat-label">Medium Risk</div>
+                <div class="stat-value">{{ medium_risk_count|default:"0" }}</div>
+                <div class="stat-description">Monitor closely</div>
+            </div>
+
+            <div class="stat-card low-risk">
+                <div class="stat-icon">✅</div>
+                <div class="stat-label">Low Risk</div>
+                <div class="stat-value">{{ low_risk_count|default:"0" }}</div>
+                <div class="stat-description">Stable employees</div>
+            </div>
+        </div>
+
+        <div class="modules-section">
+            <h2>📋 Management Modules</h2>
+            <div class="modules-grid">
+                <div class="module-card">
+                    <div class="module-header">👥 Employee Management</div>
+                    <div class="module-content">
+                        <a href="/admin/employees/employee/" class="module-link">
+                            <div class="module-link-text">
+                                <span class="module-link-icon">📋</span>
+                                <span>View All Employees</span>
+                            </div>
+                            <span class="module-link-arrow">→</span>
+                        </a>
+                        <a href="/admin/employees/employee/add/" class="module-link">
+                            <div class="module-link-text">
+                                <span class="module-link-icon">➕</span>
+                                <span>Add New Employee</span>
+                            </div>
+                            <span class="module-link-arrow">→</span>
+                        </a>
+                        <a href="/admin/employees/employee/?risk_category=High" class="module-link">
+                            <div class="module-link-text">
+                                <span class="module-link-icon">🚨</span>
+                                <span>High Risk Employees</span>
+                            </div>
+                            <span class="module-link-arrow">→</span>
+                        </a>
+                    </div>
+                </div>
+
+                <div class="module-card">
+                    <div class="module-header">📝 Weekly Reviews</div>
+                    <div class="module-content">
+                        <a href="/admin/employees/weeklyreview/" class="module-link">
+                            <div class="module-link-text">
+                                <span class="module-link-icon">📊</span>
+                                <span>View All Reviews</span>
+                            </div>
+                            <span class="module-link-arrow">→</span>
+                        </a>
+                        <a href="/admin/employees/weeklyreview/add/" class="module-link">
+                            <div class="module-link-text">
+                                <span class="module-link-icon">✍️</span>
+                                <span>Create New Review</span>
+                            </div>
+                            <span class="module-link-arrow">→</span>
+                        </a>
+                        <a href="/admin/employees/weeklyreview/?is_completed__exact=0" class="module-link">
+                            <div class="module-link-text">
+                                <span class="module-link-icon">⏳</span>
+                                <span>Pending Reviews</span>
+                            </div>
+                            <span class="module-link-arrow">→</span>
+                        </a>
+                    </div>
+                </div>
+
+                <div class="module-card">
+                    <div class="module-header">💬 Feedback Management</div>
+                    <div class="module-content">
+                        <a href="/admin/feedback/weeklyfeedback/" class="module-link">
+                            <div class="module-link-text">
+                                <span class="module-link-icon">💭</span>
+                                <span>View All Feedback</span>
+                            </div>
+                            <span class="module-link-arrow">→</span>
+                        </a>
+                        <a href="/admin/feedback/weeklyfeedback/" class="module-link">
+                            <div class="module-link-text">
+                                <span class="module-link-icon">🔔</span>
+                                <span>Recent Feedback</span>
+                            </div>
+                            <span class="module-link-arrow">→</span>
+                        </a>
+                    </div>
+                </div>
+
+                <div class="module-card">
+                    <div class="module-header">👤 User Management</div>
+                    <div class="module-content">
+                        <a href="/admin/users/user/" class="module-link">
+                            <div class="module-link-text">
+                                <span class="module-link-icon">👥</span>
+                                <span>View All Users</span>
+                            </div>
+                            <span class="module-link-arrow">→</span>
+                        </a>
+                        <a href="/admin/users/user/add/" class="module-link">
+                            <div class="module-link-text">
+                                <span class="module-link-icon">➕</span>
+                                <span>Add New User</span>
+                            </div>
+                            <span class="module-link-arrow">→</span>
+                        </a>
+                        <a href="/admin/auth/group/" class="module-link">
+                            <div class="module-link-text">
+                                <span class="module-link-icon">🔐</span>
+                                <span>Manage Groups</span>
+                            </div>
+                            <span class="module-link-arrow">→</span>
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="quick-actions">
+            <h2>⚡ Quick Actions</h2>
+            <div class="action-buttons">
+                <a href="/admin/employees/employee/?risk_category=High" class="action-btn">
+                    🚨 View High Risk
+                </a>
+                <a href="/admin/employees/employee/add/" class="action-btn">
+                    ➕ Add Employee
+                </a>
+                <a href="/admin/employees/weeklyreview/add/" class="action-btn">
+                    ✍️ New Review
+                </a>
+                <a href="/admin/feedback/weeklyfeedback/" class="action-btn">
+                    💬 View Feedback
+                </a>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
